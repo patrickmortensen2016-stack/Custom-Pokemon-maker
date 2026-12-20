@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101322">
+  <meta name="description" content="Create, customize and save your own fan-made trading cards.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <title>PokéCard Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">✦</div><div><strong>PokéCard Studio</strong><small>YOUR CARD. YOUR CREATION.</small></div></div>
+    <button id="installBtn" class="install hidden">＋ Add to Home Screen</button>
+  </header>
+
+  <main class="layout">
+    <section class="editor panel">
+      <div class="section-heading"><div><span class="eyebrow">CARD WORKSHOP</span><h1>Build your card</h1></div><button id="resetBtn" class="quiet">Reset</button></div>
+      <div class="form-grid">
+        <label class="wide">Card name<input id="cardName" maxlength="28" value="Voltiger" placeholder="Enter a name"></label>
+        <label>HP<input id="hp" type="number" min="10" max="999" value="120"></label>
+        <label>Type<select id="type"><option value="Lightning">Lightning</option><option value="Fire">Fire</option><option value="Water">Water</option><option value="Grass">Grass</option><option value="Psychic">Psychic</option><option value="Fighting">Fighting</option><option value="Darkness">Darkness</option><option value="Metal">Metal</option><option value="Fairy">Fairy</option><option value="Dragon">Dragon</option><option value="Colorless">Colorless</option></select></label>
+        <label>Stage<select id="stage"><option>Basic</option><option>Stage 1</option><option>Stage 2</option><option>V</option><option>ex</option><option>GX</option></select></label>
+        <label>Rarity<select id="rarity"><option>Common</option><option>Uncommon</option><option>Rare</option><option>Ultra Rare</option><option>Illustration Rare</option></select></label>
+        <label class="wide">Artwork<input id="artwork" type="file" accept="image/*"><small class="hint">Choose an image from your device. It stays on this device.</small></label>
+        <label class="wide">Description<textarea id="description" maxlength="150" rows="2">A bright and curious creature that stores energy in its tail.</textarea></label>
+      </div>
+      <div class="subheading"><h2>Attacks</h2><span class="hint">Up to two attacks</span></div>
+      <div class="attack-fields">
+        <div class="attack-row"><label>Attack 1<input id="attack1" maxlength="28" value="Spark Dash"></label><label class="damage">DMG<input id="damage1" type="number" min="0" max="999" value="40"></label></div>
+        <div class="attack-row"><label>Attack 2<input id="attack2" maxlength="28" value="Thunder Burst"></label><label class="damage">DMG<input id="damage2" type="number" min="0" max="999" value="90"></label></div>
+      </div>
+      <div class="form-grid compact">
+        <label>Weakness<input id="weakness" value="Fighting"></label>
+        <label>Resistance<input id="resistance" value="Metal"></label>
+        <label>Retreat cost<input id="retreat" type="number" min="0" max="5" value="2"></label>
+        <label>Card number<input id="number" value="014/120" maxlength="12"></label>
+      </div>
+      <div class="actions"><button id="saveBtn" class="secondary">Save to collection</button><button id="exportBtn" class="primary">Export PNG ↓</button></div>
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <section class="preview-area">
+      <div class="preview-head"><div><span class="eyebrow">LIVE PREVIEW</span><h2>Your creation</h2></div><span class="live-dot">LIVE</span></div>
+      <div class="card-wrap">
+        <article id="card" class="trading-card lightning">
+          <div class="card-inner">
+            <div class="card-top"><span id="previewStage">BASIC</span><strong id="previewName">Voltiger</strong><b><span id="previewHp">120</span> HP</b></div>
+            <div class="art-frame"><img id="previewArt" alt="Card artwork" src="icons/art-placeholder.svg"><div class="art-caption" id="previewDescription">A bright and curious creature that stores energy in its tail.</div></div>
+            <div class="attacks">
+              <div class="attack"><span class="energy">✦</span><strong id="previewAttack1">Spark Dash</strong><b id="previewDamage1">40</b></div>
+              <div class="attack"><span class="energy">✦✦</span><strong id="previewAttack2">Thunder Burst</strong><b id="previewDamage2">90</b></div>
+            </div>
+            <div class="card-footer"><span>WEAK <b id="previewWeakness">Fighting</b></span><span>RESIST <b id="previewResistance">Metal</b></span><span>RETREAT <b id="previewRetreat">✦✦</b></span></div>
+            <div class="card-bottom"><span>Fan-made custom card • <span id="previewRarity">COMMON</span></span><b id="previewNumber">014/120</b></div>
+          </div>
+        </article>
+      </div>
+      <section class="collection panel">
+        <div class="section-heading"><div><span class="eyebrow">YOUR SAVED DESIGNS</span><h2>Collection</h2></div><span id="collectionCount" class="count">0 cards</span></div>
+        <div id="collectionList" class="collection-list"><p class="empty">Your saved cards will appear here.</p></div>
+      </section>
+    </section>
+  </main>
+  <footer>PokéCard Studio is an unofficial fan-made card creator and is not affiliated with or endorsed by Pokémon or Nintendo.</footer>
+  <script src="app.js"></script>
+</body>
+</html>

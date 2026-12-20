@@ -1,0 +1,16 @@
+{
+  "name": "Pok\u00e9Card Studio",
+  "short_name": "Pok\u00e9Card",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1020",
+  "theme_color": "#101322",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
